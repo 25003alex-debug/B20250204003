@@ -1,0 +1,38 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title }}{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header }}</a></div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  html:root, html[data-theme="light"], html[data-theme="dark"] {
+    --body-bg: #121a23; --body-fg: #e5e7eb; --body-quiet-color: #a7b4c2; --body-loud-color: #fff;
+    --primary: #0f4c5c; --secondary: #0f4c5c; --accent: #fb923c;
+    --header-color: #fff; --header-branding-color: #fff; --header-link-color: #fff;
+    --link-fg: #5eead4; --link-hover-color: #fb923c; --link-selected-fg: #fb923c;
+    --hairline-color: #263341; --border-color: #334155;
+    --darkened-bg: #18232e; --selected-bg: #1f2e3b; --selected-row: #25394a;
+    --breadcrumbs-bg: #0b1218; --breadcrumbs-fg: #a7b4c2; --breadcrumbs-link-fg: #fff;
+    --button-bg: #0f4c5c; --button-hover-bg: #12657a;
+    --default-button-bg: #c2410c; --default-button-hover-bg: #9a3412;
+    color-scheme: dark;
+  }
+  body, body.login {
+    background: radial-gradient(circle at 90% 10%, rgba(194,65,12,.3), transparent 40%),
+                radial-gradient(circle at 5% 90%, rgba(20,148,166,.28), transparent 45%),
+                #0b0f14 fixed;
+  }
+  #header { background: linear-gradient(90deg, #082f3a, #0f4c5c); border-bottom: 3px solid #c2410c; }
+  .module, #changelist .results, #login-form { border-radius: 10px; }
+  .module { background: var(--body-bg); overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+  .module caption, .module h2 { background: #0f4c5c; color: #fff; }
+  .login #container { background: var(--body-bg); border: 0; border-radius: 16px; overflow: hidden; margin-top: 10vh; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  input, select, textarea { border-radius: 8px !important; }
+  .button, input[type=submit], .object-tools a { border-radius: 20px !important; }
+</style>
+{% endblock %}

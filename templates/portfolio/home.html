@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="row align-items-center gy-4 gx-lg-5 py-lg-5">
+  <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
+    <p class="eyebrow mb-2">{{ profile.title|default:"Web Developer" }}</p>
+    <h1 class="display-4 fw-bold">Alexandre de Fatima Alves</h1>
+    <p class="lead my-4">Bemvindu ba ha'u-nia portofóliu.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'contact' %}">Contact Me</a>
+    <a class="btn btn-outline-primary btn-lg ms-2" href="{% url 'projects' %}">Haree Projetu</a>
+  </div>
+  <div class="col-lg-5 order-1 order-lg-2 text-center">
+    <img class="avatar" src="{% static 'images/foto.jpeg' %}" alt="Fotografia Alexandre de Fatima Alves">
+  </div>
+</section>
+{% endblock %}

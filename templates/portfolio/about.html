@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}About Me{% endblock %}
+{% block content %}
+<h1 class="section-title">About Me</h1>
+{% if profile %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    {% if profile.biography %}<h2 class="h4">Biografia</h2><div class="mb-4">{{ profile.biography|linebreaks }}</div>{% endif %}
+    {% if profile.about %}<h2 class="h4">Kona-ba ha'u</h2>{{ profile.about|linebreaks }}{% endif %}
+  </div>
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <dl class="mb-0">
+        {% if profile.birth_date %}<dt>Data moris</dt><dd>{{ profile.birth_date|date:"d/m/Y" }}</dd>{% endif %}
+        {% if profile.birth_place %}<dt>Fatin moris</dt><dd>{{ profile.birth_place }}</dd>{% endif %}
+        {% if profile.email %}<dt>Email</dt><dd class="text-break"><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>{% endif %}
+        {% if profile.phone %}<dt>Telefone</dt><dd>{{ profile.phone }}</dd>{% endif %}
+      </dl>
+    </div></div>
+  </div>
+</div>
+{% else %}<p>Informasaun seidauk iha.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Education{% endblock %}
+{% block content %}
+<h1 class="section-title">Education</h1>
+<div class="timeline">
+  {% for item in items %}
+  <article class="card mb-3"><div class="card-body">
+    <p class="eyebrow mb-1">{{ item.start_year }} – {{ item.end_year|default:"Agora" }}</p>
+    <h2 class="h5">{{ item.level }}</h2>
+    <p class="mb-0">{{ item.institution }}</p>
+  </div></article>
+  {% empty %}<p>Dadus edukasaun seidauk iha.</p>{% endfor %}
+</div>
+{% endblock %}

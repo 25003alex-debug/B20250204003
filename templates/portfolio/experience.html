@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Experience{% endblock %}
+{% block content %}
+<h1 class="section-title">Experience</h1>
+<div class="timeline">
+  {% for item in items %}
+  <article class="card mb-3"><div class="card-body">
+    <p class="eyebrow mb-1">{{ item.start_date|date:"m/Y" }} – {% if item.end_date %}{{ item.end_date|date:"m/Y" }}{% else %}Agora{% endif %}</p>
+    <h2 class="h5">{{ item.position }}</h2>
+    <p class="fw-semibold">{{ item.organization }}</p>
+    {{ item.description|linebreaks }}
+  </div></article>
+  {% empty %}<p>Esperiénsia seidauk iha.</p>{% endfor %}
+</div>
+{% endblock %}

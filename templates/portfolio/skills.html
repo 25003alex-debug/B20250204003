@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<h1 class="section-title">Skills</h1>
+<ul class="row row-cols-2 row-cols-md-4 g-3 list-unstyled">
+  {% for item in items %}
+  <li class="col"><div class="card h-100 skill-card"><div class="card-body text-center fw-semibold">{{ item.name }}</div></div></li>
+  {% empty %}<li class="col-12 w-100">Dadus abilidade seidauk iha.</li>{% endfor %}
+</ul>
+{% endblock %}
